@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Әлеуметтік теңсіздік: адам құқықтары және көмек</title>
+<style>
+:root{--bg:#f1eee7;--alt:#dcd8cd;--ink:#1e1e1f;--mut:#4d4d52;--navy:#1e1e1f;--pur:#3c8527;--blue:#52a535;--line:#1e1e1f;--card:#fff;--ok:#3c8527;--bad:#b83232;--dirt:#866043;--dirtd:#593d29;--stone:#8b8b8b;--dark:#313233;
+--bev:inset -4px -4px 0 rgba(0,0,0,.28),inset 4px 4px 0 rgba(255,255,255,.3);--hard:5px 5px 0 rgba(0,0,0,.28)}
+*{box-sizing:border-box;margin:0;border-radius:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px}
+h1,h2,h3{line-height:1.15;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4.2vw,46px);margin-bottom:26px;text-shadow:3px 3px 0 rgba(0,0,0,.14)}
+h2::after{content:"";display:block;width:96px;height:12px;margin-top:12px;background:linear-gradient(#5fae3e 0 50%,var(--dirt) 50%);border:3px solid var(--ink)}
+h3{font-size:20px}a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.wrap{max-width:1080px;margin:auto;padding:0 22px}
+section{padding:90px 0;position:relative}
+section[style]{background:var(--alt)!important}
+.lead{color:var(--mut);max-width:62ch;margin-bottom:34px}
+nav{position:sticky;top:0;z-index:50;background:var(--dark);border-bottom:4px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;color:#fff;text-decoration:none;text-shadow:3px 3px 0 #000;display:flex;align-items:center;gap:10px}
+.logo::before{content:"";width:22px;height:22px;background:linear-gradient(#5fae3e 0 35%,var(--dirt) 35%);border:3px solid #000}
+nav ul{display:flex;gap:4px;list-style:none;padding:0}
+nav ul a{display:block;padding:8px 11px;text-decoration:none;font-size:14.5px;color:#ddd;font-weight:600;border:3px solid transparent;transition:.15s}
+nav ul a:hover{background:#4a4b4d;color:#fff}nav ul a.on{background:var(--pur);color:#fff;border-color:#000;box-shadow:var(--bev)}
+#burger{display:none;background:var(--stone);border:3px solid #000;padding:6px 12px;font-weight:700;box-shadow:var(--bev)}
+.pbar{position:absolute;left:0;bottom:-4px;height:4px;background:#7ed957;width:0}
+#hero{position:relative;min-height:calc(100vh - 60px);display:flex;align-items:center;overflow:hidden;padding:60px 0 130px;background:linear-gradient(#5aa7f0,#a9d6ff)}
+#hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:96px;z-index:0;border-top:4px solid #000;
+background:linear-gradient(#5fae3e 0 24px,#3f7d27 24px 32px,transparent 32px),repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 16px,transparent 16px 40px),var(--dirt)}
+#hero .wrap{position:relative;z-index:1}
+#hero h1{font-size:clamp(38px,7vw,82px);color:#fff;max-width:15ch;margin-bottom:22px;text-shadow:5px 5px 0 #2b2b2b}
+#hero .sub{font-size:clamp(19px,2.4vw,26px);color:#fff;max-width:34ch;margin-bottom:14px;font-weight:600;text-shadow:2px 2px 0 #2b2b2b}
+#hero p.d{color:#10233a;max-width:56ch;margin-bottom:32px;font-weight:500}
+.btn{display:inline-block;border:4px solid #000;padding:12px 28px;font-weight:800;text-decoration:none;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.4);box-shadow:var(--bev);transition:transform .1s,filter .15s}
+.btn:hover{filter:brightness(1.12);transform:translateY(-2px)}.btn:active{transform:translateY(2px)}
+.b1,.b3{background:#3c8527}.b2{background:#6b6b6b;margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;align-items:start}
+.card{background:var(--card);border:4px solid #000;box-shadow:var(--hard);overflow:hidden}
+.card>button{width:100%;text-align:left;background:none;border:0;padding:18px;display:flex;gap:14px;align-items:center}
+.card>button:hover{background:#f0ede6}
+.ic{font-size:28px;width:56px;height:56px;background:var(--dirt);border:4px solid var(--dirtd);box-shadow:var(--bev);display:grid;place-items:center;flex:none}
+.card .more{max-height:0;overflow:hidden;transition:max-height .4s ease;padding:0 18px;color:var(--mut);font-size:15.5px;border-top:0 solid #000}
+.card.open .more{padding-bottom:18px;border-top-width:4px}
+.more p{margin-top:10px}.more b{color:var(--ink)}
+.card>button::after{content:"+";margin-left:auto;font-size:30px;font-weight:800;color:var(--pur);transition:transform .3s}
+.card.open>button::after{transform:rotate(45deg)}
+.ct{display:block;font-size:19px;font-weight:800;color:var(--ink);line-height:1.2}.def{font-size:14.5px;color:var(--mut);font-weight:400;display:block;margin-top:2px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0}
+.three>div{padding:22px;background:#fff;border:4px solid #000;box-shadow:var(--hard)}
+.three h3{margin-bottom:8px}
+.fence{display:flex;gap:6px;margin-top:14px;align-items:flex-end;height:78px}
+.fence i{flex:1;background:linear-gradient(#5fae3e 0 8px,var(--dirt) 8px);border:3px solid #000;transition:.5s}
+.fence.eqr i{height:40%}.fence.eqo i:nth-child(1){height:30%}.fence.eqo i:nth-child(2){height:55%}.fence.eqo i:nth-child(3){height:80%}
+.fence.una i:nth-child(1){height:20%}.fence.una i:nth-child(2){height:35%}.fence.una i:nth-child(3){height:100%}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.facts div{border:4px solid #000;border-left-width:12px;border-left-color:var(--pur);padding:12px 16px;background:#fff}
+.facts h3{font-size:17px;margin-bottom:4px}.facts p{font-size:15px;color:var(--mut)}
+.tree{text-align:center;margin-bottom:34px}
+.root{display:inline-block;background:var(--dark);color:#fff;padding:14px 26px;font-weight:800;position:relative;border:4px solid #000;box-shadow:var(--bev);text-shadow:2px 2px 0 #000}
+.root::after{content:"";position:absolute;left:50%;top:100%;width:4px;height:26px;background:#000;margin-left:-2px;margin-top:4px}
+.kids{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px;border-top:4px solid #000;padding-top:18px}
+.kids button{background:var(--stone);border:4px solid #000;padding:8px 14px;font-size:14.5px;font-weight:700;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.4);box-shadow:var(--bev);transition:.1s}
+.kids button:hover{filter:brightness(1.15);transform:translateY(-3px)}.kids button.on{background:var(--pur)}
+.rights{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:22px}
+.rl{display:flex;flex-direction:column;gap:8px}
+.rl button{text-align:left;background:var(--stone);border:4px solid #000;padding:10px 14px;font-weight:700;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.4);box-shadow:var(--bev);transition:.1s}
+.rl button:hover{filter:brightness(1.12)}.rl button.on{background:var(--pur);transform:translateX(8px)}
+.rp{background:var(--dark);color:#e6e6e6;padding:34px;min-height:280px;border:4px solid #000;box-shadow:var(--hard)}
+.rp h3{color:#fff;font-size:28px;margin:6px 0 12px;text-shadow:3px 3px 0 #000}.rp .big{font-size:52px}
+.rp .ex{margin-top:16px;padding:14px 16px;background:rgba(0,0,0,.35);border-left:8px solid #7ed957;font-size:15.5px}
+.hl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.hl>div{padding:20px;background:#fff;border:4px solid #000;box-shadow:var(--hard)}
+.hl .ic{margin-bottom:10px}.hl p{font-size:15px;color:var(--mut)}
+.who{margin-top:36px;background:var(--dirt);border:4px solid #000;padding:26px;color:#fff;box-shadow:var(--hard);background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0 16px,transparent 16px 32px)}
+.who h3{color:#fff;text-shadow:2px 2px 0 #000}
+.who ul{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;padding:0;margin-top:14px}
+.who li{font-size:15px;color:#f4eadf}.who b{display:block;color:#fff;font-size:17px;text-shadow:2px 2px 0 #000}
+.game{background:#fff;border:4px solid #000;box-shadow:var(--hard);padding:clamp(20px,4vw,40px);margin-top:20px;position:relative;overflow:hidden}
+.gh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14.5px;color:var(--mut);margin-bottom:10px;font-weight:700}
+.bar{height:20px;background:#000;border:3px solid #000;margin-bottom:26px;outline:3px solid #6b6b6b;outline-offset:-6px;padding:3px}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#7ed957 0 12px,#5fae3e 12px 16px);transition:width .6s}
+.scene{animation:in .45s ease}@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.scene h3{font-size:clamp(22px,3vw,30px);margin-bottom:10px}
+.opts{display:grid;gap:10px;margin:20px 0}
+.opt{text-align:left;background:var(--stone);border:4px solid #000;padding:12px 16px;color:#fff;font-weight:600;text-shadow:2px 2px 0 rgba(0,0,0,.4);box-shadow:var(--bev);transition:.1s}
+.opt:hover:not(:disabled){filter:brightness(1.15);transform:translateX(5px)}
+.opt:disabled{cursor:default}.opt.part{background:#b98a14}.opt.ok{background:var(--ok)}.opt.no{background:var(--bad)}
+.fb{padding:16px 18px;background:#fff6c9;border:4px solid #000;border-left-width:12px;margin-bottom:16px;animation:in .4s}
+.fb strong{display:block;color:var(--ink)}
+.res{text-align:center;padding:20px 0;animation:in .5s}
+.res .num{font-size:78px;font-weight:800;color:#3c8527;line-height:1;text-shadow:5px 5px 0 rgba(0,0,0,.25)}
+.res p{max-width:52ch;margin:12px auto 22px;color:var(--mut)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
+.pairs button{text-align:left;background:var(--stone);border:4px solid #000;padding:10px 14px;font-size:15px;font-weight:600;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.4);box-shadow:var(--bev);transition:.1s}
+.pairs button:hover{filter:brightness(1.12)}
+.pairs button.sel{background:#3b7fd1;transform:translateY(-3px)}
+.pairs button.done{background:var(--ok);opacity:.7;cursor:default;filter:none}
+.pairs button.shake{animation:sh .4s;background:var(--bad)}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px}
+.tabs button{border:4px solid #000;background:var(--stone);padding:10px 18px;font-weight:700;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.4);box-shadow:var(--bev)}
+.tabs button:hover{filter:brightness(1.12)}.tabs button.on{background:var(--pur)}
+.pop{position:absolute;inset:0;pointer-events:none;display:none;place-items:center;font-size:90px;animation:pop 1.1s ease}
+.pop.show{display:grid}@keyframes pop{0%{transform:scale(.2);opacity:0}40%{transform:scale(1.2);opacity:1}100%{transform:scale(1);opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.st{background:var(--stone);border:4px solid #000;padding:20px;box-shadow:var(--bev),var(--hard)}
+.st b{display:block;font-size:44px;color:#fff;line-height:1.1;text-shadow:3px 3px 0 #000}.st span{color:#f0f0f0;font-size:15px;font-weight:600;text-shadow:1px 1px 0 #000}
+.big-bar{margin-top:26px}
+#concl{background:var(--dark);color:#ddd;border-top:8px solid #5fae3e;box-shadow:inset 0 12px 0 var(--dirt)}#concl h2{color:#fff;text-shadow:3px 3px 0 #000}
+#concl blockquote{font-size:clamp(22px,3.2vw,34px);color:#fff;font-weight:800;max-width:28ch;margin:30px 0;line-height:1.3;border-left:12px solid #7ed957;padding-left:22px;text-shadow:3px 3px 0 #000}
+#concl .lead{color:#cfcfcf}#concl .btn{color:var(--ink);text-shadow:none;background:#fff}
+footer{padding:26px 0;text-align:center;color:#ddd;font-size:14px;background:var(--dirtd);border-top:4px solid #000}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){#burger{display:block}nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--dark);padding:10px 16px 16px;border-bottom:4px solid #000}nav ul.open{display:flex}
+.three,.who ul,.rights,.pairs{grid-template-columns:1fr}.pairs{gap:10px}section{padding:64px 0}.b2{margin:12px 0 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Негізгі мәзір"><div class="wrap"><a class="logo" href="#hero">Әділетті қоғам</a>
+<button id="burger" aria-label="Мәзірді ашу" aria-expanded="false">Мәзір</button>
+<ul id="menu"><li><a href="#what">Ұғым</a></li><li><a href="#types">Жіктелуі</a></li><li><a href="#groups">Топтар</a></li><li><a href="#rights">Құқықтар</a></li><li><a href="#help">Көмек</a></li><li><a href="#games">Ойындар</a></li><li><a href="#stats">Нәтиже</a></li></ul></div><div class="pbar" id="pbar"></div></nav>
+
+<header id="hero"><canvas id="cv" aria-hidden="true"></canvas><div class="wrap">
+<h1>Әлеуметтік теңсіздік: адам құқықтары және көмек</h1>
+<p class="sub">Әділетті қоғам — әр адамның құқығы мен мүмкіндігі тең бағаланатын қоғам.</p>
+<p class="d">Теңсіздіктің қандай түрлері бар, ол кімдерге әсер етеді және оны бірге қалай азайтуға болады? Материалды оқы, шешім қабыл, өз біліміңді сына.</p>
+<a class="btn b1" href="#what">Зерттеуді бастау</a><a class="btn b2" href="#games">Ойынға өту</a></div></header>
+
+<section id="what"><div class="wrap rv">
+<h2>Әлеуметтік теңсіздік дегеніміз не?</h2>
+<p class="lead"><b>Әлеуметтік теңсіздік</b> — қоғамда адамдардың табысқа, білімге, денсаулық сақтауға, билікке және басқа игіліктерге қолжетімділігінің әркелкі болуы. Бұл айырмашылық адамның жеке еңбегіне ғана емес, туған жеріне, отбасына, жынысына немесе денсаулығына да байланысты болуы мүмкін.</p>
+<div class="facts">
+<div><h3>Негізгі белгілері</h3><p>Игіліктің әркелкі бөлінуі, әлеуметтік жіктелу, мүмкіндіктердің шектелуі, ұрпақтан ұрпаққа берілу қаупі.</p></div>
+<div><h3>Себептері</h3><p>Табыс деңгейінің айырмасы, білім сапасының әркелкілігі, кемсітушілік, аймақтардың дамуындағы алшақтық.</p></div>
+<div><h3>Қоғамға әсері</h3><p>Сенімнің төмендеуі, дамудың баяулауы, адамдардың әлеуетін толық аша алмауы, әлеуметтік шиеленіс.</p></div>
+<div><h3>Өмірден мысал</h3><p>Ауылдағы мектепте мамандар аз болса, оқушының қалалық құрдасымен бірдей жағдайда жарысуы қиындайды.</p></div></div>
+<div class="three" aria-label="Теңдік түрлерін салыстыру">
+<div><h3>Тең құқық</h3><p>Заң бәріне бірдей қолданылады, бірақ бастапқы жағдай әртүрлі болуы мүмкін.</p><div class="fence eqr"><i></i><i></i><i></i></div></div>
+<div><h3>Тең мүмкіндік</h3><p>Әркімге қажетті қолдау беріледі, сонда бастау деңгейі теңеседі.</p><div class="fence eqo"><i></i><i></i><i></i></div></div>
+<div><h3>Қолжетімсіз ресурс</h3><p>Кейбір адамдар білімге, қызметке немесе ақпаратқа жете алмайды.</p><div class="fence una"><i></i><i></i><i></i></div></div></div>
+<button class="btn b3" id="fenceBtn">Диаграммаларды жандандыру</button>
+</div></section>
+
+<section id="types" style="background:#f3f1fa"><div class="wrap rv">
+<h2>Әлеуметтік теңсіздіктің жіктелуі</h2>
+<p class="lead">Диаграммадағы түрді таңдап, толық мәліметін оқы немесе төмендегі карточканы аш.</p>
+<div class="tree"><div class="root">Әлеуметтік теңсіздік</div><div class="kids" id="kids"></div></div>
+<div class="grid" id="typeGrid"></div></div></section>
+
+<section id="groups"><div class="wrap rv">
+<h2>Әлеуметтік топтар</h2>
+<p class="lead"><b>Әлеуметтік топ</b> — жасы, қызметі, табысы, денсаулығы немесе отбасылық жағдайы ұқсас адамдар қауымдастығы. Әр топтың өз мүмкіндігі де, қажеттілігі де бар, сондықтан қоғамдық қолдау да әртүрлі болуы тиіс.</p>
+<div class="grid" id="groupGrid"></div></div></section>
+
+<section id="rights" style="background:#f3f1fa"><div class="wrap rv">
+<h2>Адам құқықтары</h2>
+<p class="lead">Құқықтар — әр адамға туған сәттен берілетін және ешкім тартып ала алмайтын негізгі кепілдіктер. Қазақстан Конституциясы да заң мен сот алдындағы теңдікті бекітеді.</p>
+<div class="rights"><div class="rl" id="rl" role="tablist"></div><div class="rp" id="rp" aria-live="polite"></div></div></div></section>
+
+<section id="help"><div class="wrap rv">
+<h2>Көмек және шешу жолдары</h2>
+<p class="lead">Теңсіздікті бір күнде жою мүмкін емес, бірақ нақты қадамдар оны айтарлықтай азайтады.</p>
+<div class="hl" id="hl"></div>
+<div class="who"><h3>Кім не істей алады?</h3><ul>
+<li><b>Жеке адам</b>Құқығын біледі, кемсітушілікке үнсіз қалмайды, көмек қажет адамға қол ұшын береді, ерікті болады.</li>
+<li><b>Қауымдастық</b>Көрші, мектеп, ата-аналар комитеті, қайырымдылық ұйымдары ортақ бастамалар ұйымдастырады.</li>
+<li><b>Мемлекет</b>Заң шығарады, әлеуметтік төлемдер мен қызметтерді қамтамасыз етіп, оларды бақылайды.</li></ul></div></div></section>
+
+<section id="games"><div class="wrap rv">
+<h2>Ойындар</h2>
+<p class="lead">Үш ойынның нәтижесі «Нәтиже» бөлімінде автоматты түрде есептеледі.</p>
+<div class="tabs" role="tablist"><button class="on" data-g="story">Әділетті қоғам: сенің таңдауың</button><button data-g="quiz">Білімді тексер</button><button data-g="match">Сәйкестендір</button></div>
+<div class="game" id="gbox" aria-live="polite"></div></div></section>
+
+<section id="stats" style="background:#f3f1fa"><div class="wrap rv">
+<h2>Нәтижелерім</h2>
+<p class="lead">Көрсеткіштер сенің нақты әрекеттеріңнен есептеледі. Бұл бөлімде ойдан шығарылған деректер жоқ.</p>
+<div class="stats" id="statGrid"></div>
+<div class="big-bar"><div class="gh"><span>Жалпы прогресс</span><span id="pp">0%</span></div><div class="bar"><i id="pb"></i></div></div>
+<button class="btn b2" id="resetAll" style="margin:12px 0 0">Барлық нәтижені тазалау</button></div></section>
+
+<section id="concl"><div class="wrap">
+<h2>Қорытынды</h2>
+<p class="lead">Тең құқық заң алдындағы әділдікті, тең мүмкіндік әркімнің өз күшін көрсетуін қамтамасыз етеді. Өзара көмек пен құрмет бұл екеуін өмірде жұмыс істейтін етеді: құқығын білетін адам өзін қорғай алады, ал көмектесуге дайын қоғам әлсіз тұсты бірге күшейтеді.</p>
+<blockquote>Әділетті қоғам әр адамның құқығын құрметтеуден және бір-біріне қолдау көрсетуден басталады.</blockquote>
+<button class="btn b1" style="background:#fff;color:var(--navy)" id="top">Басына оралу</button></div></section>
+<footer>Білім беру жобасы · Әлеуметтік теңсіздік</footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const T=[
+["💰","Экономикалық теңсіздік","Табыс пен мүліктің адамдар арасында әркелкі бөлінуі.","Бір отбасы кез келген қажеттілікті жеңіл өтейді, екіншісі азық-түлік пен коммуналдық төлемге әзер жетеді.","Әлеуметтік шиеленіс артады, жалпы тұтыну мен даму мүмкіндігі азаяды."],
+["🎓","Білім беру саласындағы теңсіздік","Сапалы білімге, оқулықтар мен технологияға қолжетімділіктің әркелкілігі.","Ауылдағы оқушыда жоғары жылдамдықты интернет жоқ, ол онлайн сабақтан қалып қояды.","Кәсіп таңдау шектеледі, кедейлік ұрпақтан ұрпаққа ауысуы мүмкін."],
+["⚖️","Гендерлік теңсіздік","Жыныс белгісіне байланысты мүмкіндіктер мен рөлдердің әркелкі бөлінуі.","Бірдей біліктілікпен екі маман жұмысқа өтініш береді, бірақ жынысына қарай басымдық беріледі.","Қоғам кәсіби әлеуеттің бір бөлігінен айырылады."],
+["🏷️","Әлеуметтік мәртебе бойынша теңсіздік","Адамның қоғамдағы орнына, тегіне, жағдайына қарай құрмет пен мүмкіндіктің әркелкі болуы.","Баланы отбасының материалдық жағдайына қарап ортаға қоспайды.","Адамдар арасында сенімсіздік пен оқшаулану пайда болады."],
+["🗺️","Аймақтық теңсіздік","Қалалар мен ауылдардың, аймақтардың даму деңгейі мен қызмет көлеміндегі айырмашылық.","Шалғай ауылда маман дәрігер де, қоғамдық көлік те жеткіліксіз.","Халық ірі қалаларға көшеді, кейбір аймақтар әлсірейді."],
+["🩺","Денсаулық сақтау саласындағы теңсіздік","Медициналық қызмет сапасына, дәрі-дәрмекке қолжетімділіктің әркелкілігі.","Тексерілуге қаражаты немесе жақын емханасы жоқ адам ауруды кеш анықтайды.","Өмір сүру ұзақтығы мен еңбек ету қабілеті төмендейді."]];
+const G=[
+["👧","Балалар мен жастар","Білім алып, өмірге бейімделіп жатқан жас буын.","Білім, спорт, үйірме, алғашқы жұмыс тәжірибесі.","Отбасы жағдайына байланысты мүмкіндіктің әркелкілігі, қауіпсіздік."],
+["💼","Еңбек ететін адамдар","Жұмыс істеп табыс тауып, қоғам экономикасын қозғайтын топ.","Кәсіби даму, жалақы, әлеуметтік сақтандыру.","Жұмыссыздық, төмен жалақы, жұмыстағы кемсітушілік."],
+["👵","Зейнеткерлер","Еңбек жасынан асып, зейнетақы алатын адамдар.","Тәжірибесін жастарға беру, белсенді ұзақ өмір.","Табыстың шектеулілігі, жалғыздық, медициналық көмек қажеттілігі."],
+["🏠","Аз қамтылған отбасылар","Орташа табысы ең төменгі күнкөріс деңгейінен төмен отбасылар.","Мақсатты әлеуметтік көмек, жұмысқа орналасуға қолдау.","Тұрмыстық қажеттіліктерді өтеудегі қиындық, білімге қолжетімділіктің шектелуі."],
+["👨‍👩‍👧‍👦","Көпбалалы отбасылар","Көптеген бала тәрбиелеп отырған отбасылар.","Мемлекеттік жәрдемақы мен жеңілдіктер, өзара қолдау.","Шығынның көптігі, баспана мәселесі, ата-ананың жұмыспен қамтылуы."],
+["♿","Мүмкіндігі шектеулі адамдар","Денсаулығына байланысты қосымша қолдауға мұқтаж адамдар.","Инклюзивті білім, бейімделген жұмыс орны, қолжетімді орта.","Пандустың, лифттің жоқтығы, алалаушылық, ақпаратқа қолжетімсіздік."]];
+const R=[
+["Өмір сүру құқығы","❤️","Әр адамның өмірі қорғалады, оны заңсыз ешкім тартып ала алмайды.","Құтқару қызметінің шақыртуға жедел жетуі."],
+["Білім алу құқығы","📚","Әр бала мен ересек оқуға, дамуға мүмкіндік алады.","Мемлекеттік мектепте бала тегін оқиды."],
+["Еңбек ету құқығы","🛠️","Кәсіп таңдап, әділ жағдайда жұмыс істеу құқығы.","Кандидат жасына немесе жынысына қарамай біліміне қарай таңдалады."],
+["Денсаулық сақтау құқығы","🩺","Медициналық көмекті уақытында алу мүмкіндігі.","Адам емханаға жазылып, дәрігер қарауынан өтеді."],
+["Демалу құқығы","🌿","Еңбек пен демалыс тепе-теңдігі және жыл сайынғы демалыс.","Қызметкер жыл сайын ақылы еңбек демалысын алады."],
+["Сөз бостандығы","💬","Пікірді басқалардың құқығын бұзбай еркін айту мүмкіндігі.","Оқушы мектеп жиналысында өз пікірін ашық айтады."],
+["Заң алдындағы теңдік","⚖️","Заң мен сот алдында бәрі тең, ешкім кемсітілмейді.","Лауазымды тұлға да, қарапайым азамат та заң алдында бірдей жауап береді."]];
+const H=[
+["🤝","Әлеуметтік қолдау","Қиын жағдайдағы адамдарға ақшалай және заттай көмек беру. Қазақстанда мақсатты әлеуметтік көмек беріледі."],
+["🎒","Қолжетімді білім беру","Тегін мектеп, гранттар, оқулық пен интернетке қолжетімділік."],
+["💼","Жұмыспен қамту","Кәсіби оқыту, жұмыспен қамту орталықтары, бейімделген жұмыс орындары."],
+["🏥","Медициналық көмек","Тексеру, алғашқы медициналық-санитарлық көмек, міндетті әлеуметтік медициналық сақтандыру."],
+["💛","Қайырымдылық","Қаржылай немесе заттай жәрдем, қорлар мен жеке адамдардың бастамасы."],
+["🙌","Еріктілік","Адам өз уақытымен көмектеседі: қарияларға көмек, оқуға қолдау, акциялар."],
+["🏛️","Мемлекеттік бағдарламалар","Жәрдемақылар, жеңілдіктер, инклюзивті білім және қолжетімді орта бағдарламалары."]];
+/* cards */
+function card(ic,t,sub,more){const d=document.createElement('div');d.className='card';
+d.innerHTML=`<button aria-expanded="false"><span class="ic">${ic}</span><span><span class="ct">${t}</span><span class="def">${sub}</span></span></button><div class="more">${more}</div>`;
+const b=$('button',d),m=$('.more',d);b.onclick=()=>{const o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);m.style.maxHeight=o?m.scrollHeight+30+'px':0};return d}
+const tg=$('#typeGrid'),kids=$('#kids');
+T.forEach((x,i)=>{const c=card(x[0],x[1],'Толығырақ оқу үшін бас',`<p><b>Анықтамасы:</b> ${x[2]}</p><p><b>Мысал:</b> ${x[3]}</p><p><b>Қоғамға әсері:</b> ${x[4]}</p>`);c.id='t'+i;tg.append(c);
+const k=document.createElement('button');k.textContent=x[0]+' '+x[1];k.onclick=()=>{$$('.kids button').forEach(e=>e.classList.remove('on'));k.classList.add('on');const c2=$('#t'+i);if(!c2.classList.contains('open'))$('button',c2).click();c2.scrollIntoView({behavior:'smooth',block:'center'})};kids.append(k)});
+G.forEach(x=>$('#groupGrid').append(card(x[0],x[1],x[2],`<p><b>Мүмкіндіктері:</b> ${x[3]}</p><p><b>Қиындықтары:</b> ${x[4]}</p>`)));
+H.forEach(x=>{const d=document.createElement('div');d.innerHTML=`<span class="ic">${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p>`;$('#hl').append(d)});
+const rl=$('#rl'),rp=$('#rp');
+function showR(i){$$('button',rl).forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-selected',i===j)});const r=R[i];rp.innerHTML=`<div class="big">${r[1]}</div><h3>${r[0]}</h3><p>${r[2]}</p><div class="ex"><b>Мысал:</b> ${r[3]}</div>`}
+R.forEach((r,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.textContent=r[1]+' '+r[0];b.onclick=()=>showR(i);rl.append(b)});showR(0);
+$('#fenceBtn').onclick=()=>{$$('.fence i').forEach(i=>{const h=i.style.height;i.style.height='5%';setTimeout(()=>i.style.height=h,250)})};
+/* nav */
+$('#burger').onclick=e=>{const o=$('#menu').classList.toggle('open');e.target.setAttribute('aria-expanded',o)};
+$$('#menu a').forEach(a=>a.onclick=()=>$('#menu').classList.remove('open'));
+const secs=$$('section[id]'),links=$$('#menu a');
+addEventListener('scroll',()=>{const h=document.documentElement;$('#pbar').style.width=scrollY/(h.scrollHeight-innerHeight)*100+'%';let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.hash==='#'+cur))},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});$$('.rv').forEach(e=>io.observe(e));
+$('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+/* hero canvas: soft drifting circles */
+(()=>{const c=$('#cv'),x=c.getContext('2d');let w,h,P=[];const rs=()=>{w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;P=Array.from({length:9},(_,i)=>({x:Math.random()*w,y:Math.random()*h*.5,r:50+Math.random()*130,a:Math.random()*6.28,s:.15+Math.random()*.25,c:i%3?'108,79,216':'47,107,219'}))};rs();addEventListener('resize',rs);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function f(){x.clearRect(0,0,w,h);P.forEach(p=>{if(!reduce){p.x+=p.s*.6;if(p.x>w+p.r*2)p.x=-p.r*2}const u=16,X=Math.round(p.x/u)*u,Y=Math.round(p.y/u)*u,n=Math.max(3,Math.round(p.r/u));x.fillStyle='rgba(255,255,255,.7)';x.fillRect(X,Y,n*u,u*2);x.fillRect(X+u,Y-u,(n-2)*u,u)});if(!reduce)requestAnimationFrame(f)}f()})();
+/* state */
+const K='sq-state-v1';let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S)S={story:{ok:0,bad:0,pts:0,done:0},quiz:{ok:0,bad:0,pts:0,done:0},match:{ok:0,bad:0,pts:0,done:0}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}renderStats()};
+function anim(el,v,suf=''){const a=+el.dataset.v||0;el.dataset.v=v;const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/600);el.textContent=Math.round(a+(v-a)*p)+suf;if(p<1)requestAnimationFrame(f)})(t0)}
+function renderStats(){const g=Object.values(S),sum=k=>g.reduce((a,b)=>a+b[k],0);
+const items=[['Аяқталған ойындар',sum('done')+' / 3',0],['Дұрыс жауап',sum('ok')],['Қате жауап',sum('bad')],['Жалпы ұпай',sum('pts')]];
+$('#statGrid').innerHTML=items.map((s,i)=>`<div class="st"><b ${i?`data-v="0" data-t="${s[1]}"`:''}>${i?0:s[1]}</b><span>${s[0]}</span></div>`).join('');
+$$('#statGrid b[data-t]').forEach(b=>anim(b,+b.dataset.t));
+const p=Math.round(sum('done')/3*100);$('#pb').style.width=p+'%';$('#pp').textContent=p+'%'}
+$('#resetAll').onclick=()=>{if(confirm('Барлық нәтиже өшіріледі. Жалғастыру керек пе?')){S={story:{ok:0,bad:0,pts:0,done:0},quiz:{ok:0,bad:0,pts:0,done:0},match:{ok:0,bad:0,pts:0,done:0}};save();show(cur)}};
+/* games */
+const gb=$('#gbox');let cur='story';
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');show(b.dataset.g)});
+const INT={story:['Әділетті қоғам: сенің таңдауың','5 жағдайды қарап, әр жағдайда шешім таңда. Әділ шешім 2 ұпай, жартылай шешім 1 ұпай береді.',story],quiz:['Білімді тексер','10 сұрақ, әр сұрақта 4 жауап нұсқасы. Дұрыс жауап 10 ұпай береді.',quiz],match:['Сәйкестендір','Терминді оның анықтамасымен жұптастыр: алдымен сол бағандағы терминді, сосын оң жақтағы анықтаманы бас.',match]};
+function show(g){cur=g;const i=INT[g],d=S[g].done;gb.innerHTML=`<div class="res"><h3>${i[0]}</h3><p>${i[1]}</p>${d?'<p><b>Бұрынғы нәтиже: '+S[g].pts+' ұпай.</b></p>':''}<button class="btn b3" id="go">${d?'Қайта ойнау':'Ойынды бастау'}</button></div>`;$('#go').onclick=i[2]}
+function head(a,b,sc){return `<div class="gh"><span>${a}</span><span>${sc}</span></div><div class="bar"><i style="width:${b}%"></i></div>`}
+function pop(e){const p=document.createElement('div');p.className='pop show';p.textContent=e;gb.append(p);setTimeout(()=>p.remove(),1100)}
+/* story */
+const SC=[
+["Білім алуға мүмкіндік","Айдар — талантты оқушы, бірақ отбасы оқулықтар мен олимпиадаға дайындық материалдарын сатып ала алмайды. Ол сабақта үнсіз отырады. Сен мектептегі еріктілер тобының жетекшісісің.",[
+["Мектеп кітапханасы арқылы оқулықтар мен тегін онлайн материалдарды ұйымдастыру, ұстазға бейімделген қолдау жоспарын жасауды ұсыну",2,"Айдар қажетті материалдарды алып, өзіне сене бастады. Жүйелі көмек оның құқығын сақтап қалды."],
+["Бір реттік ақша жинап беру",1,"Көмек уақытша шешім болды. Келесі жылы мәселе қайта туындауы мүмкін, ал жүйелі қолдау қажет."],
+["Ештеңе істемеу: «ол өзі шешсін»",0,"Айдардың жағдайы өзгерген жоқ. Бастапқы мүмкіндік әркелкі болғанда, бос қалу теңсіздікті тереңдетеді."]]],
+["Жұмысқа қабылдау","Әсем — тәжірибелі маман, бірақ сұхбатта оның жасына байланысты жеке сұрақтар қойылып, лауазымға басқа кандидат алынады. Сен компанияның кадр бөлімінің басшысысың.",[
+["Біліктілік өлшемдерін жазып, барлық кандидатты бірдей ашық өлшем бойынша бағалайтын процедура енгізу",2,"Таңдау нақты өлшемдерге сүйенетін болды. Кемсітушілік қаупі азайды, ал Әсемнің шағымы да қаралды."],
+["Әсемге кешірім сұрап, қызметке қайтадан шақыру",1,"Бұл жеке жағдайды түзетті, бірақ келесі кандидаттар қайтадан кемсітілуі мүмкін."],
+["Шешім өзгертілмейді, себебі бұл «компанияның таңдауы»",0,"Кемсітушілік заңды болмады, ал кәсіпорынға сенім төмендеді."]]],
+["Қолжетімді орта","Мүгедек арбасымен жүретін Нұрлан аудандық емханаға бара алмайды: кіре берісте тек баспалдақ бар. Сен жергілікті әкімдікте жұмыс істейсің.",[
+["Пандус, лифт және кең есік орнатуды жоспарлап, жоспарға Нұрланның өзін қатыстыру",2,"Ортаны барлығына ыңғайлы етіп бейімдеу тек Нұрланға емес, аналарға, қарттарға көмектеседі."],
+["Кіруге көмектесетін қызметкер тағайындау",1,"Бұл уақытша көмек, бірақ тәуелсіздікті шектейді. Орта өзгеруі керек."],
+["Басқа ғимаратқа барсын деп ұсыну",0,"Адам ортаға бейімделуі тиіс болды. Бұл қолжетімділік құқығын бұзады."]]],
+["Қоғамдық көмек","Көрші ауладағы жалғыз тұратын қарияларға азық-түлік алу, дәрігерге бару қиын. Сен шағын қоғамдастық жетекшісісің.",[
+["Еріктілер тізімін құрып, аптасына кезекшілік кестесін жасау және әлеуметтік қызметпен байланыс орнату",2,"Көмек жүйелі әрі құрметті болды: қарияларды хабардар етіп, олардың қажеттіліктері ескерілді."],
+["Бір рет мерекелік сыйлық таратып шығу",1,"Жылы ықылас пайда болды, бірақ күнделікті қажеттіліктер шешілмей қалды."],
+["Қарттар жақындарынан көмек сұрасын",0,"Жалғыз қалғандардың көпшілігінде жақындары жоқ. Жалғыздық пен қауіп күшейеді."]]],
+["Әділдік және теңдік","Дана сыныптағы жобаға қатыса алмай отыр: оның отбасының жағдайы нашар деп, балалар оны топқа қоспайды. Сен сыныптас болып қатысып отырсың.",[
+["Данаға өз тобыңа қосылуды ұсынып, сынып жетекшісінен бәріне ортақ әділ ереже енгізуін сұрау",2,"Дана топқа қосылып, сыныптағы қарым-қатынас жақсарды. Адамның құны мүлкімен өлшенбейтіні көрінді."],
+["Данамен жеке сөйлесіп, жұбату",1,"Бұл қолдау сезімін берді, бірақ топтағы мәселе сол күйі қалды."],
+["Араласпау: «бұл менің ісім емес»",0,"Дана одан әрі оқшауланды. Үнсіздік кемсітудің жалғасуына мүмкіндік береді."]]]];
+let si,ss,sa;
+function story(){si=0;ss=0;sa=0;S.story={ok:0,bad:0,pts:0,done:0};save();scene()}
+function scene(){const c=SC[si];gb.innerHTML=head(`Сценарий ${si+1} / ${SC.length}`,si/SC.length*100,`Әділдік ұпайы: ${ss}`)+`<div class="scene"><h3>${c[0]}</h3><p>${c[1]}</p><div class="opts">${c[2].map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><div id="fbk"></div></div>`;
+$$('.opt',gb).forEach(b=>b.onclick=()=>pick(+b.dataset.i))}
+function pick(i){const o=SC[si][2][i];$$('.opt',gb).forEach((b,j)=>{b.disabled=true;if(j===i)b.classList.add(o[1]===2?'ok':o[1]?'part':'no');if(SC[si][2][j][1]===2)b.classList.add('ok')});
+ss+=o[1];if(o[1]===2)S.story.ok++;else S.story.bad++;S.story.pts+=o[1]*10;save();
+$('#fbk').innerHTML=`<div class="fb"><strong>${o[1]===2?'Әділ шешім':o[1]?'Жартылай шешім':'Әділетсіз нәтиже'} · +${o[1]} ұпай</strong>${o[2]}</div><button class="btn b3" id="nx">${si<SC.length-1?'Келесі сценарий':'Нәтижені көру'}</button>`;
+if(o[1]===2)pop('✨');$('#nx').onclick=()=>{si++;si<SC.length?scene():end()}}
+function end(){S.story.done=1;save();const m=SC.length*2,p=ss/m;const t=p>=.8?['Әділдік жақтаушысы','Сен құқықты құрметтеп, мүмкіндікті теңестіретін шешімдер таңдадың. Әділетті қоғам осындай шешімдерден құралады.']:p>=.5?['Қамқор көмекші','Шешімдерің жақсы ниетпен таңдалды, бірақ олардың кейбірі уақытша болды. Жүйелі әрі құрметті көмекті көбірек ойла.']:['Ойланатын сәт','Көп шешім мәселені шешпеді. Мәселені байқау мен әрекет ету — әділдіктің бірінші қадамы. Қайта ойнап көр.'];
+gb.innerHTML=head('Ойын аяқталды',100,'')+`<div class="res"><div class="num">${ss}/${m}</div><h3>${t[0]}</h3><p>${t[1]}</p><button class="btn b3" id="rs">Қайта бастау</button></div>`;pop('🏆');$('#rs').onclick=story}
+/* quiz */
+const Q=[
+["Әлеуметтік теңсіздік дегеніміз не?",["Барлық адамның бірдей табыс алуы","Игіліктер мен мүмкіндіктерге қолжетімділіктің әркелкілігі","Тек жұмыссыздық","Қала тұрғындарының көптігі"],1],
+["Білім беру саласындағы теңсіздікке қайсысы мысал бола алады?",["Ауыл оқушысында интернет жоқ","Барлық оқушы бір оқулықты алады","Мектепте демалыс бар","Мұғалім сабақ береді"],0],
+["Гендерлік теңсіздік неге байланысты?",["Жасына","Тұрғылықты жеріне","Жынысына","Білім деңгейіне"],2],
+["Аймақтық теңсіздікте не байқалады?",["Аймақтар арасындағы даму мен қызмет сапасының айырмасы","Бәріне бірдей жалақы","Барлық жерде бірдей инфрақұрылым","Халықтың көшпеуі"],0],
+["Көпбалалы отбасыларға қандай қолдау қажет болуы мүмкін?",["Тек тыйым","Жәрдемақы, жеңілдік және өзара қолдау","Білімнен бас тарту","Жұмыстан босату"],1],
+["Қолжетімді орта кімге маңызды?",["Тек мүмкіндігі шектеулі адамдарға","Тек жастарға","Барлық адамға, әсіресе мүмкіндігі шектеулі адамдарға","Тек туристерге"],2],
+["Заң алдындағы теңдік нені білдіреді?",["Заң адамдарға бірдей қолданылады","Заң тек бай адамдарға арналған","Заң тек қала халқына","Заң қажет емес"],0],
+["Тең мүмкіндік қағидасы нені көздейді?",["Әркімге бірдей табыс беру","Әркімге қажетті қолдау беріп, бастау деңгейін теңестіру","Ешкімге көмектеспеу","Бәсекені тоқтату"],1],
+["Еріктілік дегеніміз не?",["Ақысыз әрі өз еркімен қоғамға пайдалы көмек көрсету","Міндетті жазалау","Тек ақылы жұмыс","Билікті иелену"],0],
+["Әділетті қоғамның негізі қандай?",["Бір-біріне құрмет пен қолдау және құқықты сақтау","Тек жеке пайда","Кемсіту","Бейтараптық пен немқұрайдылық"],0]];
+let qi,qs,cq;
+function quiz(){qi=0;qs=0;S.quiz={ok:0,bad:0,pts:0,done:0};save();qn()}
+function qn(){const q=Q[qi],ord=sh(q[1].map((o,i)=>i));cq=[q[0],ord.map(i=>q[1][i]),ord.indexOf(q[2])];gb.innerHTML=head(`Сұрақ ${qi+1} / ${Q.length}`,qi/Q.length*100,`Ұпай: ${qs}`)+`<div class="scene"><h3>${cq[0]}</h3><div class="opts">${cq[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div id="fbk"></div></div>`;
+$$('.opt',gb).forEach(b=>b.onclick=()=>qa(+b.dataset.i))}
+function qa(i){const q=cq,ok=i===q[2];$$('.opt',gb).forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add('ok');else if(j===i)b.classList.add('no')});
+if(ok){qs++;S.quiz.ok++;S.quiz.pts+=10}else S.quiz.bad++;save();
+$('#fbk').innerHTML=`<div class="fb"><strong>${ok?'Дұрыс!':'Қате.'}</strong>${ok?'Жарайсың, жауап дұрыс.':'Дұрыс жауап: '+q[1][q[2]]}</div><button class="btn b3" id="nx">${qi<Q.length-1?'Келесі сұрақ':'Нәтижені көру'}</button>`;
+$('#nx').onclick=()=>{qi++;qi<Q.length?qn():qe()}}
+function qe(){S.quiz.done=1;save();const m=qs>=9?'Тамаша білім!':qs>=6?'Жақсы нәтиже. Тақырыпты тағы бір қарап шық.':'Тақырыпты қайта оқып, қайта көр.';
+gb.innerHTML=head('Тест аяқталды',100,'')+`<div class="res"><div class="num">${qs}/${Q.length}</div><h3>Дұрыс жауап</h3><p>${m}</p><button class="btn b3" id="rs">Қайта бастау</button></div>`;pop('🎉');$('#rs').onclick=quiz}
+/* match */
+const M=[["Экономикалық теңсіздік","Табыс пен мүліктің әркелкі бөлінуі"],["Білім беру теңсіздігі","Сапалы білімге қолжетімділіктің әркелкілігі"],["Гендерлік теңсіздік","Жынысқа байланысты мүмкіндіктердің әркелкілігі"],["Білім алу құқығы","Әр адамның оқуға, дамуға құқығы"],["Заң алдындағы теңдік","Заң бәріне бірдей қолданылады"],["Зейнеткерлер","Еңбек жасынан асып, зейнетақы алатын топ"],["Көпбалалы отбасылар","Көптеген бала тәрбиелейтін отбасылар"],["Мүмкіндігі шектеулі адамдар","Денсаулығына байланысты қосымша қолдау қажет"]];
+let sel,md,mm;
+const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+function match(){S.match={ok:0,bad:0,pts:0,done:0};save();md=0;mm=0;sel=null;const L=sh(M.map((m,i)=>[m[0],i])),Rr=sh(M.map((m,i)=>[m[1],i]));
+gb.innerHTML=head('Терминді анықтамасымен жалғастыр',0,'<span id="ms">Табылды: 0 / '+M.length+'</span>')+`<div class="pairs" id="pr"></div>`;
+const pr=$('#pr');L.forEach((l,k)=>{pr.append(mk(l,'L'));pr.append(mk(Rr[k],'R'))});
+}
+function mk(x,s){const b=document.createElement('button');b.textContent=x[0];b.dataset.i=x[1];b.dataset.s=s;b.onclick=()=>mc(b);return b}
+function mc(b){if(b.classList.contains('done'))return;
+if(!sel||sel.dataset.s===b.dataset.s){$$('.sel',gb).forEach(e=>e.classList.remove('sel'));sel=b;b.classList.add('sel');return}
+const a=sel;sel=null;a.classList.remove('sel');
+if(a.dataset.i===b.dataset.i){[a,b].forEach(e=>e.classList.add('done'));md++;S.match.ok++;S.match.pts+=10;save();$('.bar i',gb).style.width=md/M.length*100+'%';$('#ms').textContent=`Табылды: ${md} / ${M.length}`;
+if(md===M.length){S.match.done=1;save();setTimeout(()=>{pop('🎊');gb.innerHTML=head('Аяқталды',100,'')+`<div class="res"><div class="num">${M.length}/${M.length}</div><h3>Барлық жұп табылды</h3><p>Қате әрекеттер саны: ${S.match.bad}. ${S.match.bad<3?'Тамаша нәтиже!':'Қайта ойнап, жақсартып көр.'}</p><button class="btn b3" id="rs">Қайта бастау</button></div>`;$('#rs').onclick=match},500)}}
+else{S.match.bad++;S.match.pts=Math.max(0,S.match.pts-2);save();[a,b].forEach(e=>{e.classList.add('shake');setTimeout(()=>e.classList.remove('shake'),450)})}}
+renderStats();show('story');
+</script>
+</body>
+</html>
